@@ -35,7 +35,10 @@ const byYear = Object.entries(
           {list!.map((post) => (
             <li>
               <a href={`/posts/${post.id}/`}>
-                <span class="title">{post.data.title}</span>
+                <span class="text">
+                  <span class="title">{post.data.title}</span>
+                  <span class="desc">{post.data.description}</span>
+                </span>
                 <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'short')}</time>
               </a>
             </li>
@@ -80,10 +83,12 @@ const byYear = Object.entries(
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding: 0.1rem 0 0.9rem;
+    padding: 0.1rem 0 1.5rem;
     text-decoration: none;
   }
+  .text { display: flex; flex-direction: column; gap: 0.2rem; }
   .title { font-weight: 500; transition: color 0.15s; }
+  .desc { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
   li a:hover .title { color: var(--accent); }
   time { flex-shrink: 0; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
