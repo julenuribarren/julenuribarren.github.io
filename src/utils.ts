@@ -6,9 +6,9 @@ export async function getPosts() {
 }
 
 export function formatDate(date: Date, style: 'short' | 'long' = 'long') {
-  return date.toLocaleDateString('es-ES', style === 'long'
-    ? { day: 'numeric', month: 'long', year: 'numeric' }
-    : { day: '2-digit', month: 'short' });
+  return date.toLocaleDateString('en-US', style === 'long'
+    ? { month: 'long', day: 'numeric', year: 'numeric' }
+    : { month: 'short', day: 'numeric' });
 }
 
 export function readingTime(body = '') {

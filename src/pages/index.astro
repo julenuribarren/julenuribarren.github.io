@@ -12,12 +12,12 @@ const byYear = Object.entries(
 ---
 <Base>
   <section class="intro">
-    <Image src={photo} alt="Foto de Julen" width={160} height={160} class="avatar" loading="eager" />
+    <Image src={photo} alt="Photo of Julen" width={160} height={160} class="avatar" loading="eager" />
     <div>
-      <h1>Hola, soy Julen.</h1>
+      <h1>Hi, I'm Julen.</h1>
       <p>
-        Desarrollo software y aquí escribo sobre lo que voy construyendo y aprendiendo:
-        herramientas, ideas a medio cocinar y alguna que otra lección aprendida a golpes.
+        I build software, and this is where I write about what I'm making and learning:
+        tools, half-baked ideas and the occasional lesson learned the hard way.
       </p>
       <p class="links">
         <a href={LINKS.github}>GitHub</a>
@@ -27,7 +27,7 @@ const byYear = Object.entries(
     </div>
   </section>
 
-  <section class="posts" aria-label="Escritos">
+  <section class="posts" aria-label="Writing">
     {byYear.map(([year, list]) => (
       <div class="year">
         <h2>{year}</h2>

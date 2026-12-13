@@ -4,8 +4,8 @@ interface Props { headings: MarkdownHeading[] }
 const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 {items.length > 1 && (
-  <nav class="toc" aria-label="Índice del artículo">
-    <p class="toc-title">En este artículo</p>
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-title">On this page</p>
     <ol>
       {items.map((h) => (
         <li class={`d${h.depth}`}><a href={`#${h.slug}`} data-slug={h.slug}>{h.text}</a></li>

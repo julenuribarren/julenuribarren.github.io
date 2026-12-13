@@ -1,24 +1,24 @@
 # julenuribarren.github.io
 
-Blog personal hecho con [Astro](https://astro.build), publicado en https://julenuribarren.github.io.
+Personal blog built with [Astro](https://astro.build), published at https://julenuribarren.github.io.
 
-## Escribir un artículo
+## Writing a post
 
-Crea `src/content/posts/mi-articulo.md`:
+Create `src/content/posts/my-post.md`:
 
 ```md
 ---
-title: Título
-description: Una frase que lo resuma.
+title: Title
+description: One sentence that sums it up (shown as the subtitle).
 date: 2026-12-20
-draft: false   # opcional; true = solo visible en local
+draft: false   # optional; true = only visible locally
 ---
 
-## Sección
-### Subsección
+## Section
+### Subsection
 ```
 
-Los `##` y `###` aparecen en el índice lateral. Haz `git push` a `main` y se publica solo.
+`##` and `###` headings show up in the sidebar table of contents. Push to `main` and it publishes itself.
 
 ## Local
 

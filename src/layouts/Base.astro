@@ -10,7 +10,7 @@ const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const isHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,7 +29,7 @@ const isHome = Astro.url.pathname === '/';
     <header class:list={['site-header', { wide }]}>
       {isHome ? <span class="brand">{SITE_TITLE}</span> : <a class="brand" href="/">{SITE_TITLE}</a>}
       <nav>
-        <a href="/">Escritos</a>
+        <a href="/">Writing</a>
         <a href="/rss.xml">RSS</a>
       </nav>
     </header>
@@ -38,7 +38,7 @@ const isHome = Astro.url.pathname === '/';
     </main>
     <footer class:list={['site-footer', { wide }]}>
       <span>© {new Date().getFullYear()} {SITE_TITLE}</span>
-      <span>Hecho con <a href="https://astro.build">Astro</a></span>
+      <span>Built with <a href="https://astro.build">Astro</a></span>
     </footer>
   </body>
 </html>

@@ -21,13 +21,13 @@ const minutes = readingTime(post.body);
         <p class="meta">
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           <span aria-hidden="true">·</span>
-          <span>{minutes} min de lectura</span>
+          <span>{minutes} min read</span>
         </p>
         <h1>{post.data.title}</h1>
         <p class="lede">{post.data.description}</p>
       </header>
       <div class="prose"><Content /></div>
-      <p class="back"><a href="/">← Todos los escritos</a></p>
+      <p class="back"><a href="/">← All writing</a></p>
     </article>
   </div>
 </Base>
