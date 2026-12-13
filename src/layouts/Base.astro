@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader';
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+interface Props { title?: string; description?: string; wide?: boolean }
+const { title, description = SITE_DESCRIPTION, wide = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const isHome = Astro.url.pathname === '/';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <header class:list={['site-header', { wide }]}>
+      {isHome ? <span class="brand">{SITE_TITLE}</span> : <a class="brand" href="/">{SITE_TITLE}</a>}
+      <nav>
+        <a href="/">Escritos</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </header>
+    <main class:list={{ wide }}>
+      <slot />
+    </main>
+    <footer class:list={['site-footer', { wide }]}>
+      <span>© {new Date().getFullYear()} {SITE_TITLE}</span>
+      <span>Hecho con <a href="https://astro.build">Astro</a></span>
+    </footer>
+  </body>
+</html>

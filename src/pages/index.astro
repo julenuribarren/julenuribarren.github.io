@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/julen.webp';
+import { LINKS } from '../consts';
+import { getPosts, formatDate } from '../utils';
+
+const posts = await getPosts();
+const byYear = Object.entries(
+  Object.groupBy(posts, (p) => String(p.data.date.getFullYear()))
+).sort(([a], [b]) => Number(b) - Number(a));
+---
+<Base>
+  <section class="intro">
+    <Image src={photo} alt="Foto de Julen" width={160} height={160} class="avatar" loading="eager" />
+    <div>
+      <h1>Hola, soy Julen.</h1>
+      <p>
+        Desarrollo software y aquí escribo sobre lo que voy construyendo y aprendiendo:
+        herramientas, ideas a medio cocinar y alguna que otra lección aprendida a golpes.
+      </p>
+      <p class="links">
+        <a href={LINKS.github}>GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="/rss.xml">RSS</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="posts" aria-label="Escritos">
+    {byYear.map(([year, list]) => (
+      <div class="year">
+        <h2>{year}</h2>
+        <ul>
+          {list!.map((post) => (
+            <li>
+              <a href={`/posts/${post.id}/`}>
+                <span class="title">{post.data.title}</span>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'short')}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    margin-bottom: 4.5rem;
+  }
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--border), 0 4px 14px -6px rgb(0 0 0 / 0.2);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0.25rem 0 0.75rem;
+  }
+  .intro p { margin: 0 0 0.75rem; color: #45423d; }
+  .links { font-size: 0.9375rem; display: flex; gap: 0.5rem; color: var(--muted); }
+
+  .year { display: grid; grid-template-columns: 4.5rem 1fr; border-top: 1px solid var(--border); padding-top: 1rem; margin-bottom: 2rem; }
+  .year h2 { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.1rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.1rem 0 0.9rem;
+    text-decoration: none;
+  }
+  .title { font-weight: 500; transition: color 0.15s; }
+  li a:hover .title { color: var(--accent); }
+  time { flex-shrink: 0; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 560px) {
+    .intro { grid-template-columns: 1fr; gap: 1.25rem; }
+    .year { grid-template-columns: 1fr; }
+    .year h2 { margin-bottom: 0.75rem; }
+  }
+</style>
