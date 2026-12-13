@@ -117,5 +117,12 @@ main.wide, .site-header.wide, .site-footer.wide { max-width: calc(var(--measure)
   overflow-x: auto;
 }
 .prose img { max-width: 100%; height: auto; border-radius: 8px; }
+/* Caption: an italic-only paragraph right after an image */
+.prose p:has(> img) + p:has(> em:only-child) {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .prose th, .prose td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
